@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite relabelling gives a Type-level representative of every finite graph. Connectedness excludes unreachable distances. A nonempty graph is guaranteed by the positive k injection.",
+      "clause": "graph-domain",
+      "conclusion": "Under the remaining hypotheses every such G is asserted to admit an isometric hypercube embedding, so there is no existence restriction on the class being studied.",
+      "definitions": "SimpleGraph is symmetric and loopless. Finite supplies finite cardinality and Connected ensures distances are genuine shortest-walk lengths.",
+      "dependencies": "Mathlib SimpleGraph provides symmetric loopless adjacency, Finite is a cardinality finiteness predicate, and SimpleGraph.Connected ensures reachability of all pairs.",
+      "hypotheses": "Finite V bounds the vertex set, G.Connected ensures paths between every pair, and 0 < k imposes the positive integer threshold in Definition 3.1.",
+      "nonvacuity": "Take the single-vertex graph on Fin 1 and k=1. Its pairwise distances are zero and the sole vertex is medico, so the hypotheses are compatible and Q₀ is sufficient.",
+      "quantifiers": "The proposition universally quantifies V, G and k before listing the implications. This matches the question for every finite k-median graph at every positive k.",
+      "scope_and_credit": "These assumptions come from §2 on p. 2 and Definition 3.1 and Observation 3.2 on pp. 3–4 of the fixed 2023 preprint by Hellmuth and Thekkumpadan Puthiyaveedu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vertices introduce only automatically satisfied cases. If x=y or μ=x or μ=y, the repeated vertex is the unique median.",
+      "clause": "medico",
+      "conclusion": "Uniqueness in Lean ∃! gives both existence and uniqueness of the common vertex of all three intervals, which is exactly the definition of a medico vertex.",
+      "definitions": "The three distance-sum equalities in hellmuthInTripleInterval are exactly §2 interval membership. On a connected graph, coincident entries force the median to be the repeated vertex.",
+      "dependencies": "The definition hellmuthInTripleInterval calls SimpleGraph.dist on a connected graph and compares three sums of natural numbers with the respective pairwise shortest distances.",
+      "hypotheses": "The ambient graph is connected, so all natural-valued distances refer to actual shortest paths, and μ is a vertex selected by the later injection.",
+      "nonvacuity": "For any finite tree, the unique branch point of the three paths between μ, x and y is their median. In particular, a two-vertex path gives a valid witness.",
+      "quantifiers": "At each designated root μ, every x and y in V is quantified, and there must exist exactly one z in V satisfying the three interval equations.",
+      "scope_and_credit": "This definition is from §2 and Definition 3.1. Expanding the distinct-triple definition to repeated triples is equivalent by zero distance and the identity of indiscernibles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k>|V| cannot meet the injection premise. k=1 is allowed, as is k=|V|. The proper-k condition is unnecessary because the original question permits further medico vertices.",
+      "clause": "k-median",
+      "conclusion": "The implication assumes at least k medico vertices because a Fin k injection chooses k distinct witnesses with no restriction on the remaining vertices.",
+      "definitions": "Injectivity ensures distinctness, and permits additional medico vertices. This is the finite cardinality lower bound for the set of all medico vertices.",
+      "dependencies": "Fin k is the finite type with k elements. Function.Embedding is an injective function, and the universal condition calls the previously defined hellmuthMedico.",
+      "hypotheses": "The earlier premises guarantee 0 < k and Finite V. The displayed injection must exist and every image point must satisfy the medico predicate for all pairs of vertices.",
+      "nonvacuity": "For a connected path on two vertices both vertices are medico, so k=1 and k=2 satisfy the witness clause. This demonstrates that the domain includes small graphs.",
+      "quantifiers": "Existence of an injection from a k-element set, all its image vertices medico.",
+      "scope_and_credit": "The original Introduction explicitly states |W| ≥ k, Definition 3.1 calls exactly k medico vertices proper k-median, and Observation 3.2 confirms inclusion for all lower positive thresholds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs on fewer than five vertices meet this premise automatically. Both sides of the pattern are represented by disjoint sum types and every cross-part pair is adjacent.",
+      "clause": "forbidden-subgraph",
+      "conclusion": "Because map_adj_iff both preserves and reflects adjacency and the map is injective, a prohibited embedding would exist precisely when G has an induced K₂,₃ subgraph.",
+      "definitions": "The complete bipartite graph has parts Fin 2 and Fin 3. Mathlib SimpleGraph.Embedding.map_adj_iff both preserves and reflects adjacency.",
+      "dependencies": "Mathlib SimpleGraph.completeBipartiteGraph and SimpleGraph.Embedding.",
+      "hypotheses": "The negated Nonempty premise rules out each graph embedding from a fixed bipartite graph with two vertices on the first side and three on the second.",
+      "nonvacuity": "For example, a graph on two vertices has no five distinct vertices, so no such relation embedding can exist. Finite paths provide connected k-median examples.",
+      "quantifiers": "No injective relation embedding of the fixed five-vertex complete bipartite graph exists.",
+      "scope_and_credit": "The original §2 explicitly defines H-free by the absence of induced isomorphic copies. Problem 2 retains this hypothesis exactly and does not add Q₃⁻-freeness or regularity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero accommodates a singleton, which also embeds in Q₁. The parenthetical weaker ordinary-subgraph reading is a distinct weaker assertion.",
+      "clause": "isometric-embedding",
+      "conclusion": "Existence of n and a vertex injection into Fin n → Bool with distance equality on every x,y asserts an isometric subgraph of Q_n. Hamming distance equals cube graph distance.",
+      "definitions": "Cube vertices are binary vectors and cube distance equals Hamming distance. An isometry preserves adjacency by the distance-one characterization and reflects it. Each finite median graph admits an isometric cube embedding, and cubes themselves are median by coordinatewise majority.",
+      "dependencies": "Mathlib hammingDist; classical median graph embedding theorem cited in Yan et al. arXiv:2612.06800v1 p. 2.",
+      "hypotheses": "The universal premises jointly require finite connected simple graphs with each of k distinct medico vertices and no induced K₂,₃. No regularity or modularity premise is imposed.",
+      "nonvacuity": "The source Figure 3 provides a proper 2-median K₂,₃-free nonmedian example admitting an explicit isometric embedding into Q₄, as stated in its caption.",
+      "quantifiers": "Existence of finite dimension and injection, universally all vertex pairs. The dimension n may depend on G, and the same embedding must serve all pairs.",
+      "scope_and_credit": "Original p. 10, preceding partial-cube paragraphs explicitly ask whether non-partial-cube examples exist. Regular and modular special cases do not establish the universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac93733eccacf1d00a5915d6988120955e3abb7bf238cf52b3af9863d17c86a6",
+  "repository": "lean4human/L4H-20261209-014144-1DCF-HellmuthKMedianHypercubeEmbedding",
+  "reviewer_operation": "site-review-OsGY4EhlKR92zSp7rxm2o6pwwkf5O0-p8dplD28uZoM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Marc Hellmuth and Sandhya Thekkumpadan Puthiyaveedu, On a generalization of median graphs: k-median graphs, arXiv:2304.06453v1, 13 April 2023, §4 p. 10 Problem 2. The previous paragraphs explicitly ask whether K₂,₃-free k-median graphs that are not partial cubes exist. The frozen proposition takes the isometric reading. §2 defines finite simple undirected graphs, induced H-free graphs, graph distance, triple intervals, median and hypercube. Definition 3.1 and Observation 3.2 define at least k distinct medico vertices and connectedness. Finite V, G.Connected, 0<k, injection Fin k with all image vertices medico, and absence of an induced K₂,₃. An injection into binary n-tuples preserving shortest-path distance for every vertex pair, for some finite n. This is the partial-cube assertion. Mathlib dist is shortest-walk length for connected graphs, equal to shortest-path length. The three distance sums express exactly the triple interval. Repeated entries force a unique median. Graph embeddings preserve and reflect adjacency. Hamming distance equals cube graph distance by flipping differing bits. A finite median graph embeds isometrically into a cube and cubes are median graphs, so either host is equivalent for isometric embeddings. The paper poses the question as open. Corollary 5.15 yields the modular case. Theorem 1.3 of Yan, Xie, Huang and Xu, arXiv:2612.06800v1, p. 4, proves the regular case and Theorem 1.2 answers original Problem 1. The fixed upstream convex_subgraph_has_medico addresses Problem 3 only. No full proof or disproof of Problem 2 is established in the checked evidence.",
+  "source_digest": "3d1358643b3fdf5b3ea7ab223f4edb556eebf87992f318805f91b1414e41739e",
+  "target_id": "proposition"
+}
