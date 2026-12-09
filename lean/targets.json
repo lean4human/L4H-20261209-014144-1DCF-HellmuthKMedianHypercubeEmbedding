@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014144-1DCF-HellmuthKMedianHypercubeEmbedding",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$, does every finite $K_{2,3}$-free $k$-median graph $G$ admit an isometric embedding into a hypercube $Q_n$ for some $n\\ge 0$? Equivalently, does $G$ admit an isometric embedding into a finite median graph? In the hypercube formulation, the embedding is an injection $f\\colon V(G)\\to\\{0,1\\}^n$ satisfying $d_G(x,y)=d_{Q_n}(f(x),f(y))$ for every $x,y\\in V(G)$.",
+          "title": "Hellmuth and Thekkumpadan Puthiyaveedu’s Problem 2 on isometric hypercube embeddings",
+          "value": "An affirmative answer would yield binary coordinates that recover all shortest-path distances for this class of k-median graphs."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，每个无诱导 $K_{2,3}$ 的有限 $k$-中值图 $G$，是否都能保距嵌入某个超立方体 $Q_n$（$n\\ge 0$）？等价地，$G$ 是否都能保距嵌入某个有限中值图？在超立方体表述中，所求嵌入为单射 $f\\colon V(G)\\to\\{0,1\\}^n$，使任意 $x,y\\in V(G)$ 都满足 $d_G(x,y)=d_{Q_n}(f(x),f(y))$。",
+          "title": "Hellmuth 与 Thekkumpadan Puthiyaveedu 的 $k$-中值图超立方体保距嵌入问题（问题 2）",
+          "value": "若答案为是，这类 k-中值图的任意两点最短路距离都能通过顶点二元坐标的汉明距离计算。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marc Hellmuth",
+          "Sandhya Thekkumpadan Puthiyaveedu"
+        ],
+        "locator": "§4, printed p. 10, Problem 2 and the two preceding paragraphs on partial cubes. See §2 and Definition 3.1 for the graph conventions.",
+        "path": "README.md",
+        "prior_credit": "Hellmuth and Thekkumpadan Puthiyaveedu pose Problem 2 after asking whether the class contains graphs that fail to be partial cubes. Their Figure 3 gives a positive example. The classical isometric embedding of finite median graphs into hypercubes identifies the two host options because hypercubes are themselves median graphs. Yan, Xie, Huang and Xu prove in Theorem 1.3 that every finite regular graph satisfying the hypotheses is itself a hypercube. The unrestricted question also includes irregular graphs.",
+        "revision": "337fa95c8d9438568580d8cdb4366f2d9092c06b",
+        "sha256": "3d1358643b3fdf5b3ea7ab223f4edb556eebf87992f318805f91b1414e41739e"
+      },
+      "state": "preparing",
+      "target_digest": "c233db82eefcfbad64c0c7f71cdc0c6cd7dfbc2af87da1726e49cbf5e6604dd9"
+    }
+  }
 }
